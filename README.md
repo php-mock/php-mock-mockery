@@ -39,7 +39,25 @@ only works if both are in the same namespace. To mock `json_decode()` called
 in `App\Service\SomeClass`:
 
 ```php
-PHPMockery::mock('App\Service', "json_decode")->andReturn("test");
+namespace App\Service {
+    class SomeClass
+    {
+        public function someMethod()
+        {
+            return json_decode("[]");
+        }
+    }
+}
+
+namespace AppTest\Service {
+    use App\Service\SomeClass;
+    use phpmock\mockery\PHPMockery;
+
+    PHPMockery::mock('App\Service', "json_decode")->andReturn("test");
+    assert ("test" == (new SomeClass())->someMethod());
+
+    \Mockery::close();
+}
 ```
 
 ### Restrictions
