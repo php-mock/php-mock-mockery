@@ -16,7 +16,7 @@ composer require --dev php-mock/php-mock-mockery
 ## Usage
 
 [`PHPMockery::mock()`](http://php-mock.github.io/php-mock-mockery/api/class-phpmock.mockery.PHPMockery.html#_mock)
-let's you build a function mock which can be equiped
+lets you build a function mock which can be equipped
 with Mockery's expectations. After your test you'll have to disable all created
 function mocks by calling `Mockery::close()`.
 
@@ -78,7 +78,7 @@ This library comes with the same restrictions as the underlying
 ## License and authors
 
 This project is free and under the WTFPL.
-Responsable for this project is Markus Malkusch markus@malkusch.de.
+Responsible for this project is Markus Malkusch markus@malkusch.de.
 
 ### Donations
 
