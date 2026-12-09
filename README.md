@@ -33,6 +33,15 @@ assert (3 == time());
 \Mockery::close();
 ```
 
+The namespace you pass to `PHPMockery::mock()` has to be the namespace of the
+code which calls the function, not the namespace of your test. `__NAMESPACE__`
+only works if both are in the same namespace. To mock `json_decode()` called
+in `App\Service\SomeClass`:
+
+```php
+PHPMockery::mock('App\Service', "json_decode")->andReturn("test");
+```
+
 ### Restrictions
 
 This library comes with the same restrictions as the underlying
